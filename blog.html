@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Trishoka Digital | About Us - Digital Innovation Agency</title>
+
+  <!-- Bootstrap CSS + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- AOS Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    /* ===== COLOR PALETTE: ONLY #132F2B, BLACK, WHITE ===== */
+    :root {
+      --primary: #132F2B;
+      --black: #000000;
+      --white: #FFFFFF;
+      --gray-light: #f8f9fa;
+      --gray-border: #eef2f5;
+      --gray-text: #5a6a7a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--white);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      width: 100%;
+    }
+
+    /* Remove any default body margins/paddings */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Container fix - no unwanted margins */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 0 15px;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f0f0f0;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    /* Header/Navbar Styles */
+    #header {
+      width: 100%;
+      background: var(--white);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* ===== ANIMATION KEYFRAMES ===== */
+    @keyframes fadeInLeft {
+      0% { opacity: 0; transform: translateX(-60px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInRight {
+      0% { opacity: 0; transform: translateX(60px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes zoomIn {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(50px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatAnimation {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .animate-left { animation: fadeInLeft 0.8s ease forwards; }
+    .animate-right { animation: fadeInRight 0.8s ease forwards; }
+    .animate-zoom-in { animation: zoomIn 0.7s ease-out forwards; }
+    .animate-up { animation: fadeInUp 0.8s ease-out forwards; }
+    .float-animation { animation: floatAnimation 5s ease-in-out infinite; }
+
+    /* Section Spacing - Responsive */
+    .section-spacing {
+      padding: 100px 0;
+    }
+    .section-spacing-sm {
+      padding: 60px 0;
+    }
+
+    /* Section Badge */
+    .section-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--gray-text);
+      max-width: 700px;
+      margin: 0 auto 50px auto;
+      line-height: 1.6;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(19, 47, 43, 0.85) 0%, rgba(0, 0, 0, 0.75) 100%), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&h=800&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--white);
+      padding: 100px 0;
+      width: 100%;
+    }
+
+    .hero-section .section-badge {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .hero-section h1 {
+      color: var(--white);
+    }
+
+    .hero-section h1 span {
+      color: rgba(255, 255, 255, 0.9);
+      border-bottom: 3px solid var(--white);
+    }
+
+    .hero-section .lead {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-hero {
+      background: var(--white);
+      color: var(--primary);
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .btn-hero:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline-hero {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .btn-outline-hero:hover {
+      background: var(--white);
+      color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    /* Story Section */
+    .story-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      border: 1px solid var(--gray-border);
+      transition: all 0.4s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+      border-color: var(--primary);
+    }
+
+    /* Mission Vision Cards */
+    .mission-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid var(--gray-border);
+      transition: all 0.4s ease;
+      height: 100%;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+      border-color: var(--primary);
+    }
+
+    .mission-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+
+    /* Values Section */
+    .value-card {
+      background: var(--gray-light);
+      border-radius: 1.2rem;
+      padding: 1.8rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      height: 100%;
+    }
+
+    .value-card:hover {
+      background: var(--white);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--primary);
+    }
+
+    .value-icon {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    /* Team Section */
+    .team-card {
+      background: var(--white);
+      border-radius: 1.2rem;
+      overflow: hidden;
+      border: 1px solid var(--gray-border);
+      transition: all 0.4s ease;
+      text-align: center;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+      border-color: var(--primary);
+    }
+
+    .team-img {
+      height: 280px;
+      overflow: hidden;
+    }
+
+    .team-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .team-card:hover .team-img img {
+      transform: scale(1.05);
+    }
+
+    .team-content {
+      padding: 1.5rem;
+    }
+
+    .team-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--black);
+    }
+
+    .team-role {
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Timeline Section */
+    .timeline-item {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .timeline-year {
+      min-width: 100px;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .timeline-content {
+      background: var(--gray-light);
+      padding: 1.2rem 1.8rem;
+      border-radius: 1rem;
+      flex: 1;
+    }
+
+    /* Why Choose Us Section */
+    .whyus-img {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .whyus-img img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.5s ease;
+    }
+
+    .whyus-img:hover img {
+      transform: scale(1.03);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: var(--primary);
+      padding: 70px 0;
+      text-align: center;
+    }
+
+    .cta-button {
+      background: var(--white);
+      color: var(--primary);
+      padding: 14px 45px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .cta-button:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: scale(1.05);
+      border: 1px solid var(--white);
+    }
+
+    .btn-primary-custom {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .btn-primary-custom:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-custom {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .btn-outline-custom:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* ===== RESPONSIVE DESIGN - SAME AS INDEX.HTML ===== */
+    /* Large Desktop */
+    @media (max-width: 1400px) {
+      .container { max-width: 1200px; }
+    }
+
+    /* Desktop */
+    @media (max-width: 1200px) {
+      .section-title { font-size: 2.5rem; }
+      .container { max-width: 1140px; }
+    }
+
+    /* Tablet Landscape */
+    @media (max-width: 992px) {
+      .hero-section { min-height: 70vh; padding: 80px 0; background-attachment: scroll; }
+      .section-spacing { padding: 70px 0; }
+      .section-title { font-size: 2.2rem; }
+      
+      .team-img { height: 220px; }
+      .timeline-item { gap: 1rem; }
+      .timeline-year { font-size: 1.5rem; min-width: 80px; }
+      
+      .container { padding: 0 20px; }
+    }
+
+    /* Tablet Portrait */
+    @media (max-width: 768px) {
+      .section-title { font-size: 2rem; }
+      .section-subtitle { font-size: 1rem; margin-bottom: 30px; }
+      .hero-section { min-height: 60vh; padding: 60px 0; }
+      .hero-section h1 { font-size: 2rem; }
+      .hero-section .lead { font-size: 1rem; }
+      
+      .section-spacing { padding: 50px 0; }
+      .section-spacing-sm { padding: 40px 0; }
+      
+      .btn-outline-hero, .btn-hero { padding: 10px 24px; font-size: 0.9rem; }
+      
+      .story-card { padding: 1.5rem; }
+      .mission-card { padding: 1.5rem; }
+      .value-card { padding: 1.2rem; }
+      
+      .team-img { height: 200px; }
+      .team-content { padding: 1rem; }
+      .team-name { font-size: 1rem; }
+      
+      .timeline-item { flex-direction: column; gap: 0.5rem; }
+      .timeline-year { font-size: 1.2rem; min-width: auto; }
+      .timeline-content { padding: 1rem; }
+      .timeline-content h4 { font-size: 1rem; }
+      
+      .cta-section { padding: 50px 0; }
+      .cta-button { padding: 12px 35px; font-size: 0.9rem; }
+      
+      .container { padding: 0 16px; }
+    }
+
+    /* Mobile */
+    @media (max-width: 576px) {
+      .section-title { font-size: 1.6rem; }
+      .section-badge { font-size: 0.7rem; padding: 4px 14px; }
+      .section-subtitle { font-size: 0.9rem; }
+      
+      .hero-section { min-height: 50vh; padding: 50px 0; }
+      .hero-section h1 { font-size: 1.6rem; }
+      .hero-section .lead { font-size: 0.9rem; }
+      .hero-section p { font-size: 0.9rem; }
+      
+      .section-spacing { padding: 40px 0; }
+      
+      .btn-outline-hero, .btn-hero { padding: 8px 20px; font-size: 0.8rem; }
+      
+      .story-card { padding: 1rem; }
+      .story-card div { font-size: 1.5rem; }
+      
+      .mission-card { padding: 1.2rem; }
+      .mission-icon { font-size: 2rem; }
+      .mission-card h3 { font-size: 1.3rem; }
+      .mission-card p { font-size: 0.85rem; }
+      
+      .value-card { padding: 1rem; }
+      .value-icon { font-size: 1.8rem; }
+      .value-card h4 { font-size: 1rem; }
+      
+      .team-img { height: 180px; }
+      .team-content { padding: 0.8rem; }
+      .team-name { font-size: 0.9rem; }
+      .team-role { font-size: 0.7rem; }
+      
+      .timeline-content { padding: 0.8rem; }
+      .timeline-content h4 { font-size: 0.9rem; }
+      .timeline-content p { font-size: 0.8rem; }
+      
+      .whyus-img { border-radius: 1rem; }
+      
+      .cta-section { padding: 40px 0; }
+      .cta-section h3 { font-size: 1.3rem; }
+      .cta-button { padding: 10px 25px; font-size: 0.85rem; }
+      
+      .btn-primary-custom, .btn-outline-custom { padding: 8px 20px; font-size: 0.85rem; }
+      
+      .d-flex.gap-3 { gap: 10px !important; }
+      
+      .container { padding: 0 12px; }
+    }
+
+    /* Extra Small Mobile */
+    @media (max-width: 400px) {
+      .section-title { font-size: 1.4rem; }
+      .hero-section h1 { font-size: 1.4rem; }
+      .team-img { height: 150px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="header"></div>
+
+  <!-- ===== HERO SECTION WITH BG IMAGE ===== -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8" data-aos="fade-up">
+          <span class="section-badge"><i class="bi bi-building me-1"></i> About Trishoka Digital</span>
+          <h1 class="display-3 fw-bold mb-4">We Are Digital Storytellers</h1>
+          <p class="lead fs-4 mb-4">Crafting digital experiences that inspire, engage, and transform businesses since
+            2018.</p>
+          <p class="mb-4" style="color: rgba(255,255,255,0.8); font-size: 1.1rem;">Trishoka Digital is a full-service
+            digital agency dedicated to helping businesses thrive through innovative web solutions, strategic marketing,
+            and creative design.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="contactus.html" class="btn-outline-hero">Work With Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OUR STORY SECTION ===== -->
+  <section class="section-spacing" style="background: var(--gray-light);">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=450&fit=crop" alt="Our Journey"
+            style="width: 100%; border-radius: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <span class="section-badge"><i class="bi bi-journal-bookmark-fill"></i> Our Story</span>
+          <h2 class="section-title" style="font-size: 2.5rem;">From Vision to Reality</h2>
+          <p class="mb-3" style="color: var(--gray-text); line-height: 1.7;">Founded in 2018, Trishoka Digital started
+            as a small team of passionate developers and designers with a shared vision: to help businesses unlock their
+            digital potential. What began as a freelance venture has grown into a full-service digital agency serving
+            clients across the globe.</p>
+          <p class="mb-4" style="color: var(--gray-text); line-height: 1.7;">Over the years, we've partnered with
+            startups, enterprises, and everything in between. Our commitment to quality, transparency, and measurable
+            results has earned us the trust of hundreds of satisfied clients. Today, we're proud to be a leading digital
+            solutions provider, delivering innovative web development, SEO, and marketing strategies that drive real
+            growth.</p>
+          <div class="row g-3 mt-3">
+            <div class="col-6">
+              <div class="story-card" style="padding: 1rem;">
+                <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">500+</div>
+                <div style="color: var(--gray-text);">Projects Delivered</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="story-card" style="padding: 1rem;">
+                <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">7+</div>
+                <div style="color: var(--gray-text);">Years of Excellence</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MISSION & VISION SECTION ===== -->
+  <section class="section-spacing" id="mission">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="zoom-in" data-aos-delay="0">
+          <div class="mission-card">
+            <div class="mission-icon"><i class="bi bi-bullseye"></i></div>
+            <h3 class="h3 mb-3" style="color: var(--black); font-weight: 700;">Our Mission</h3>
+            <p style="color: var(--gray-text); line-height: 1.7;">To empower businesses with cutting-edge digital
+              solutions that drive sustainable growth, enhance brand visibility, and create meaningful connections with
+              their audiences. We're committed to delivering measurable results through innovation, integrity, and
+              unwavering dedication to client success.</p>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="zoom-in" data-aos-delay="100">
+          <div class="mission-card">
+            <div class="mission-icon"><i class="bi bi-eye"></i></div>
+            <h3 class="h3 mb-3" style="color: var(--black); font-weight: 700;">Our Vision</h3>
+            <p style="color: var(--gray-text); line-height: 1.7;">To become a globally recognized digital agency that
+              sets new standards for excellence in web development, SEO, and digital marketing. We envision a future
+              where every business, regardless of size, has access to world-class digital expertise and transformative
+              technology.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE VALUES SECTION ===== -->
+  <section class="section-spacing" style="background: var(--gray-light);">
+    <div class="container">
+      <div class="text-center" data-aos="fade-up">
+        <span class="section-badge"><i class="bi bi-gem"></i> Core Values</span>
+        <h2 class="section-title">What Drives Us</h2>
+        <p class="section-subtitle">The principles that guide everything we do at Trishoka Digital</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="0">
+          <div class="value-card">
+            <div class="value-icon"><i class="bi bi-trophy"></i></div>
+            <h4 class="h5 fw-bold">Excellence</h4>
+            <p class="small text-muted">We strive for perfection in every project, big or small.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="100">
+          <div class="value-card">
+            <div class="value-icon"><i class="bi bi-lightbulb"></i></div>
+            <h4 class="h5 fw-bold">Innovation</h4>
+            <p class="small text-muted">We embrace new technologies and creative approaches.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="200">
+          <div class="value-card">
+            <div class="value-icon"><i class="bi bi-people"></i></div>
+            <h4 class="h5 fw-bold">Integrity</h4>
+            <p class="small text-muted">Honesty and transparency in all our dealings.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="300">
+          <div class="value-card">
+            <div class="value-icon"><i class="bi bi-graph-up"></i></div>
+            <h4 class="h5 fw-bold">Results</h4>
+            <p class="small text-muted">We're committed to delivering measurable outcomes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEAM SECTION ===== -->
+  <section class="section-spacing">
+    <div class="container">
+      <div class="text-center" data-aos="fade-up">
+        <span class="section-badge"><i class="bi bi-people-fill"></i> Leadership</span>
+        <h2 class="section-title">Meet Our Experts</h2>
+        <p class="section-subtitle">The passionate minds behind Trishoka Digital's success</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="0">
+          <div class="team-card">
+            <div class="team-img"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" alt="Founder"></div>
+            <div class="team-content">
+              <h4 class="team-name">Rahul Sharma</h4>
+              <p class="team-role">Founder & CEO</p>
+              <p class="small text-muted">10+ years in digital innovation</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="100">
+          <div class="team-card">
+            <div class="team-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" alt="CTO"></div>
+            <div class="team-content">
+              <h4 class="team-name">Priya Mehta</h4>
+              <p class="team-role">Chief Technology Officer</p>
+              <p class="small text-muted">Full-stack architecture expert</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="200">
+          <div class="team-card">
+            <div class="team-img"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop" alt="Marketing Head"></div>
+            <div class="team-content">
+              <h4 class="team-name">Anjali Verma</h4>
+              <p class="team-role">Head of Marketing</p>
+              <p class="small text-muted">Digital strategy specialist</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="300">
+          <div class="team-card">
+            <div class="team-img"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop" alt="Design Head"></div>
+            <div class="team-content">
+              <h4 class="team-name">Vikram Singh</h4>
+              <p class="team-role">Creative Director</p>
+              <p class="small text-muted">Award-winning designer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIMELINE / MILESTONES SECTION ===== -->
+  <section class="section-spacing" style="background: var(--gray-light);">
+    <div class="container">
+      <div class="text-center" data-aos="fade-up">
+        <span class="section-badge"><i class="bi bi-clock-history"></i> Our Journey</span>
+        <h2 class="section-title">Key Milestones</h2>
+        <p class="section-subtitle">The journey of growth and excellence</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="timeline-item" data-aos="fade-right">
+            <div class="timeline-year">2018</div>
+            <div class="timeline-content">
+              <h4 class="fw-bold mb-2">The Beginning</h4>
+              <p class="mb-0 text-muted">Trishoka Digital founded as a freelance web development service.</p>
+            </div>
+          </div>
+          <div class="timeline-item" data-aos="fade-left">
+            <div class="timeline-year">2020</div>
+            <div class="timeline-content">
+              <h4 class="fw-bold mb-2">Expansion</h4>
+              <p class="mb-0 text-muted">Launched full-service digital marketing and SEO division.</p>
+            </div>
+          </div>
+          <div class="timeline-item" data-aos="fade-right">
+            <div class="timeline-year">2022</div>
+            <div class="timeline-content">
+              <h4 class="fw-bold mb-2">Global Reach</h4>
+              <p class="mb-0 text-muted">Expanded to serve international clients across 15+ countries.</p>
+            </div>
+          </div>
+          <div class="timeline-item" data-aos="fade-left">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-content">
+              <h4 class="fw-bold mb-2">Innovation Hub</h4>
+              <p class="mb-0 text-muted">Launched AI-powered solutions and advanced analytics services.</p>
+            </div>
+          </div>
+          <div class="timeline-item" data-aos="fade-right">
+            <div class="timeline-year">2025</div>
+            <div class="timeline-content">
+              <h4 class="fw-bold mb-2">500+ Projects</h4>
+              <p class="mb-0 text-muted">Celebrated milestone of 500 successful client projects.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US SECTION ===== -->
+  <section class="section-spacing">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6 order-lg-2" data-aos="fade-left">
+          <div class="whyus-img">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&h=450&fit=crop" alt="Why Choose Us">
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1" data-aos="fade-right">
+          <span class="section-badge"><i class="bi bi-star-fill"></i> Why Choose Us</span>
+          <h2 class="section-title" style="font-size: 2.5rem;">What Makes Us Different</h2>
+          <div class="mb-4">
+            <div class="d-flex gap-3 mb-3"><i class="bi bi-check-circle-fill" style="color: var(--primary); font-size: 1.5rem;"></i>
+              <div>
+                <h5 class="fw-bold">Client-Centric Approach</h5>
+                <p class="text-muted">We prioritize your goals and work as an extension of your team.</p>
+              </div>
+            </div>
+            <div class="d-flex gap-3 mb-3"><i class="bi bi-check-circle-fill" style="color: var(--primary); font-size: 1.5rem;"></i>
+              <div>
+                <h5 class="fw-bold">Data-Driven Strategies</h5>
+                <p class="text-muted">Every decision backed by analytics and proven methodologies.</p>
+              </div>
+            </div>
+            <div class="d-flex gap-3"><i class="bi bi-check-circle-fill" style="color: var(--primary); font-size: 1.5rem;"></i>
+              <div>
+                <h5 class="fw-bold">Transparent Communication</h5>
+                <p class="text-muted">Regular updates, honest feedback, and clear reporting.</p>
+              </div>
+            </div>
+          </div>
+          <a href="login.html" class="btn-primary-custom">Start Your Journey <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section class="cta-section" data-aos="zoom-in">
+    <div class="container">
+      <h3 class="display-5 fw-bold mb-4" style="color: var(--white);">Ready to Transform Your Digital Presence?</h3>
+      <p style="color: rgba(255,255,255,0.9); margin-bottom: 30px; font-size: 1.1rem;">Get in touch with our team today and let's discuss your project.</p>
+      <a href="contactus.html" class="cta-button"><i class="bi bi-envelope me-2"></i> Contact Our Team</a>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="header.js"></script>
+  <script src="footer.js"></script>
+
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 50,
+      easing: 'ease-out-quad'
+    });
+  </script>
+</body>
+
+</html>

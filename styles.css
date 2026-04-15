@@ -1,0 +1,742 @@
+/* styles.css - Modern Navbar Design */
+
+/* Modern Navbar Base */
+.new-navbar {
+  background: #132F2B;
+  padding: 0.75rem 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.new-navbar.scrolled {
+  padding: 0.5rem 0;
+  background: #132F2B;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Logo Styling */
+.new-navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff 0%, #a8c4c0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.3px;
+}
+
+.new-navbar .logo i {
+  background: linear-gradient(135deg, #ffffff, #a8c4c0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 1.4rem;
+}
+
+/* Custom Toggler - Hamburger to Close Icon Animation (Mobile Only) */
+@media (max-width: 991.98px) {
+  .new-navbar .navbar-toggler {
+    position: relative;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.15);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .new-navbar .navbar-toggler:focus {
+    box-shadow: none;
+    outline: none;
+  }
+
+  .new-navbar .navbar-toggler .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    width: 24px;
+    height: 24px;
+    transition: all 0.3s ease;
+  }
+
+  .new-navbar .navbar-toggler .close-icon {
+    position: absolute;
+    font-size: 24px;
+    font-weight: 300;
+    color: #ffffff;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+
+  .new-navbar .navbar-toggler:not(.collapsed) .navbar-toggler-icon {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  .new-navbar .navbar-toggler:not(.collapsed) .close-icon {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  .new-navbar .collapse {
+    transition: none !important;
+  }
+  
+  .new-navbar .collapse.show {
+    display: block !important;
+    background: #ffffff;
+    border-radius: 1.25rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+    max-height: 84vh;
+    overflow-y: auto;
+  }
+  
+  .new-navbar .collapsing {
+    transition: none !important;
+    display: none !important;
+  }
+}
+
+/* Desktop: Hide navbar toggler completely */
+@media (min-width: 992px) {
+  .new-navbar .navbar-toggler {
+    display: none !important;
+  }
+}
+
+/* Navigation Links */
+.new-navbar .nav-link {
+  font-weight: 500;
+  font-size:18px;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  margin: 0 0.125rem;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.new-navbar .nav-link:hover {
+  color: #a8c4c0;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.new-navbar .nav-link.custom-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.new-navbar .nav-link.custom-dropdown i {
+  font-size: 0.75rem;
+  transition: transform 0.2s ease;
+  color: #ffffff;
+}
+
+.new-navbar .nav-link.custom-dropdown[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menus - Desktop */
+@media (min-width: 992px) {
+  .new-navbar .dropdown-menu {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    background: #ffffff;
+    min-width: 220px;
+    animation: fadeInUp 0.2s ease;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+.new-navbar .dropdown-item {
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #132F2B;
+  transition: all 0.2s ease;
+}
+
+.new-navbar .dropdown-item:hover {
+  background: linear-gradient(135deg, rgba(19, 47, 43, 0.08), rgba(19, 47, 43, 0.05));
+  color: #132F2B;
+  transform: translateX(4px);
+}
+
+/* Mega Dropdown */
+.mega-dropdown {
+  width: 100%;
+  padding: 1.5rem !important;
+  min-width: 320px;
+}
+
+.mega-dropdown .container {
+  padding: 0;
+}
+
+.mega-dropdown h6 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.mega-dropdown a {
+  display: block;
+  padding: 0.5rem 0;
+  color: #374151;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.mega-dropdown a:hover {
+  color: #132F2B;
+  transform: translateX(4px);
+}
+
+/* Dropdown Cards */
+.dropdown-card {
+  background: #f8fafc;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 0.75rem;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.dropdown-card:hover {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.dropdown-card.active {
+  background: #132F2B;
+  color: white;
+}
+
+.dropdown-card.active h5,
+.dropdown-card.active p {
+  color: white;
+}
+
+.dropdown-card h5 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: #1e293b;
+}
+
+.dropdown-card p {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Buttons */
+.nav-buttons {
+  gap: 0.75rem;
+  align-items: center;
+ 
+}
+
+.nav-buttons a {
+  text-decoration: none;
+}
+.login-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-weight: 600;
+  font-size: 16px;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.login-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.signup-btn {
+  background: #ffffff;
+  border: none;
+  font-weight: 600;
+  font-size:16px;
+  color: #132F2B;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.signup-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  background: #f0f0f0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 991.98px) {
+  .new-navbar {
+    padding: 0.5rem 0;
+  }
+  
+  .new-navbar .nav-link {
+    padding: 0.75rem 1rem;
+    color: #132F2B;
+    font-size: 1rem;
+  }
+  
+  .new-navbar .nav-link:hover {
+    color: #132F2B;
+    background: rgba(19, 47, 43, 0.08);
+  }
+  
+  .new-navbar .nav-link.custom-dropdown i {
+    color: #132F2B;
+  }
+  
+  .nav-buttons {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+    flex-direction: row;
+    width: 100%;
+    gap: 0.75rem;
+  }
+  
+  .nav-buttons button {
+    flex: 1;
+    text-align: center;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  
+  .login-btn {
+    color: #132F2B;
+    border-color: #132F2B;
+    background: transparent;
+  }
+  
+  .login-btn:hover {
+    background: rgba(19, 47, 43, 0.08);
+    color: #132F2B;
+  }
+  
+  .signup-btn {
+    background: #132F2B;
+    color: #ffffff;
+  }
+  
+  .signup-btn:hover {
+    background: #1a3d38;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  
+  /* Mobile Dropdown Fixes */
+  .new-navbar .dropdown {
+    position: relative;
+  }
+  
+  .new-navbar .dropdown-menu {
+    position: static !important;
+    transform: none !important;
+    box-shadow: none;
+    background: #f8fafc;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    width: 100%;
+    transition: none;
+    display: none;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  
+  .new-navbar .dropdown-menu.show {
+    display: block !important;
+  }
+  
+  .new-navbar .dropdown-toggle {
+    cursor: pointer;
+    position: relative;
+  }
+  
+  .new-navbar .position-static {
+    position: relative !important;
+  }
+  
+  .mega-dropdown {
+    padding: 1rem !important;
+  }
+  
+  .mega-dropdown .row {
+    flex-direction: column;
+  }
+  
+  .mega-dropdown .col-md-3,
+  .mega-dropdown .col-md-6 {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  
+  .dropdown-card {
+    margin-bottom: 0.75rem;
+  }
+  
+  .new-navbar .nav-item.dropdown {
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .nav-buttons button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  
+  .new-navbar .logo {
+    font-size: 1.2rem;
+  }
+}
+
+/* Desktop Styles */
+@media (min-width: 992px) {
+  .new-navbar .nav-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .nav-buttons {
+    display: flex;
+    flex-direction: row;
+  }
+}
+
+/* Additional Polish */
+.new-navbar .dropdown-toggle::after {
+  display: none;
+}
+
+.new-navbar .navbar-nav {
+  gap: 0.25rem;
+}
+
+/* Smooth Scroll Behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fix for instant menu display */
+.collapsing {
+  transition: none !important;
+  display: none !important;
+}
+
+.collapse:not(.show) {
+  display: none;
+}
+
+.collapse.show {
+  display: block;
+}
+/* Mobile Dropdown Fixes */
+@media (max-width: 991.98px) {
+  /* Fix dropdown positioning on mobile */
+  .new-navbar .dropdown {
+    position: relative;
+  }
+  
+  .new-navbar .dropdown-menu {
+    position: static !important;
+    transform: none !important;
+    box-shadow: none;
+    background: #f8fafc;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    width: 100%;
+    transition: none;
+    display: none;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  
+  .new-navbar .dropdown-menu.show {
+    display: block !important;
+  }
+  
+  /* Make dropdown toggle work on mobile */
+  .new-navbar .dropdown-toggle {
+    cursor: pointer;
+    position: relative;
+  }
+  
+  .new-navbar .dropdown-toggle i {
+    transition: transform 0.3s ease;
+  }
+  
+  .new-navbar .dropdown-toggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+  }
+  
+  /* Style for mobile dropdown items */
+  .new-navbar .dropdown-item {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+  }
+  
+  /* Mega menu mobile fix */
+  .new-navbar .position-static {
+    position: relative !important;
+  }
+  
+  .mega-dropdown {
+    padding: 1rem !important;
+  }
+  
+  .mega-dropdown .row {
+    flex-direction: column;
+  }
+  
+  .mega-dropdown .col-md-3,
+  .mega-dropdown .col-md-6 {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  
+  /* Dropdown cards on mobile */
+  .dropdown-card {
+    margin-bottom: 0.75rem;
+  }
+  
+  /* Ensure proper spacing for dropdowns */
+  .new-navbar .nav-item.dropdown {
+    margin-bottom: 0.25rem;
+  }
+}
+
+
+/* ================= FOOTER ================= */
+
+
+.footer {
+  background-color: #132f2b;
+  color: #e5e7eb;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  padding: 4rem 0 2rem 0;
+  margin-top: auto;
+  width: 100%;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 3rem;
+  width: 100%;
+}
+
+/* 4-column equal-width grid - PERFECTLY EQUAL */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+  width: 100%;
+}
+
+/* Each column gets EQUAL width automatically */
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Heading: 25px professional size */
+.footer-col h6 {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+  margin-top: 0;
+  font-family: inherit;
+}
+
+/* Links: 18px for readability */
+.footer-col a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 18px;
+  line-height: 1.5;
+  transition: color 0.2s ease;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Bottom section: logo, social icons, copyright */
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  gap: 1.5rem;
+  row-gap: 1.2rem;
+  width: 100%;
+}
+
+/* Logo text size */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 22px;
+  font-weight: 500;
+  color: white;
+}
+
+.footer-logo i {
+  font-size: 28px;
+}
+
+/* Social icons */
+.footer-icons {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.footer-icons i {
+  font-size: 24px;
+  color: #cbd5e1;
+  transition: color 0.2s, transform 0.15s ease;
+  cursor: pointer;
+}
+
+.footer-icons i:hover {
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Copyright text */
+.footer-bottom p {
+  font-size: 16px;
+  color: #b0c4c0;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+/* ========== RESPONSIVE STYLES - KEEPS EQUAL SPACING ========== */
+@media (max-width: 992px) {
+  .container {
+    padding: 0 2rem;
+  }
+  .footer-grid {
+    gap: 1.75rem;
+  }
+  .footer-col h6 {
+    font-size: 22px;
+  }
+  .footer-col a {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+  /* On tablet: 2 columns, still equal width */
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .footer-col h6 {
+    font-size: 22px;
+  }
+  .footer-col a {
+    font-size: 17px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+  .footer-icons {
+    justify-content: center;
+  }
+  .footer-logo {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+  /* On mobile: 1 column, full width */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+  .footer-col {
+    align-items: center;
+    text-align: center;
+  }
+  .footer-col a {
+    text-align: center;
+    font-size: 18px;
+  }
+  .footer-col h6 {
+    font-size: 24px;
+  }
+  .footer-logo {
+    justify-content: center;
+  }
+  .footer-icons i {
+    font-size: 26px;
+  }
+}

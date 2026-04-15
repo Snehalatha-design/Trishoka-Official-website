@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>About Us | Modern Studio</title>
+
+  <!-- Bootstrap CSS + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ========== CUSTOM COLOR SCHEME: ONLY #132F2B, BLACK, WHITE ========== */
+    :root {
+      --primary-dark: #132F2B;
+      --primary-black: #000000;
+      --primary-white: #ffffff;
+      --gray-bg: #f8f8f8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--primary-white);
+      color: var(--primary-black);
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--primary-white);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-dark);
+      border-radius: 10px;
+    }
+
+    /* ========== ADVANCED ANIMATIONS ========== */
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-60px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(60px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes zoomOut {
+      from {
+        opacity: 0;
+        transform: scale(1.15);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    @keyframes pulseBorder {
+      0% {
+        box-shadow: 0 0 0 0 rgba(19, 47, 43, 0.3);
+      }
+
+      70% {
+        box-shadow: 0 0 0 20px rgba(19, 47, 43, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(19, 47, 43, 0);
+      }
+    }
+
+    .animate-left {
+      animation: fadeInLeft 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    }
+
+    .animate-right {
+      animation: fadeInRight 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    }
+
+    .animate-zoom-in {
+      animation: zoomIn 0.7s ease forwards;
+    }
+
+    .animate-zoom-out {
+      animation: zoomOut 0.7s ease forwards;
+    }
+
+    .animate-up {
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .float-animation {
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .hover-lift {
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    /* ========== MODERN HERO SECTION ========== */
+    .hero-section {
+      background: var(--primary-white);
+      padding: 120px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      background: var(--primary-dark);
+      color: var(--primary-white);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size:4rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--primary-black);
+    }
+
+    .hero-title span {
+      color: var(--primary-dark);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title span::after {
+      content: '';
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--primary-dark);
+      opacity: 0.2;
+      border-radius: 4px;
+    }
+
+    .hero-image-container {
+      position: relative;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-image-container:hover .hero-image {
+      transform: scale(1.03);
+    }
+
+    .image-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, var(--primary-dark), transparent);
+      padding: 2rem;
+      color: white;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      background: var(--primary-white);
+      padding: 60px 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 1.5rem;
+      transition: all 0.4s ease;
+    }
+
+    .stat-number {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    /* Mission Section */
+    .mission-section {
+      background: var(--primary-white);
+      padding: 100px 0;
+    }
+
+    .mission-image-wrapper {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 25px 45px -15px rgba(0, 0, 0, 0.15);
+    }
+
+    .mission-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .mission-image-wrapper:hover .mission-image {
+      transform: scale(1.02);
+    }
+
+    .badge-dark {
+      background: var(--primary-dark);
+      color: var(--primary-white);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    /* Values Section */
+    .values-section {
+      background: var(--gray-bg);
+      padding: 100px 0;
+    }
+
+    .value-card {
+      background: var(--primary-white);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      height: 100%;
+    }
+
+    .value-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .value-icon {
+      font-size: 2.8rem;
+      color: var(--primary-dark);
+      margin-bottom: 1.2rem;
+    }
+
+    .value-image-sm {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 2px solid var(--primary-dark);
+    }
+
+    /* Timeline Section */
+    .timeline-section {
+      background: var(--primary-white);
+      padding: 100px 0;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      border-radius: 1.2rem;
+      background: var(--gray-bg);
+      transition: all 0.4s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(8px);
+      background: var(--primary-white);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .timeline-year {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      min-width: 100px;
+    }
+
+    /* Team Section */
+    .team-section {
+      background: var(--gray-bg);
+      padding: 100px 0;
+    }
+
+    .team-card {
+      background: var(--primary-white);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      height: 100%;
+    }
+
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .team-image {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1.2rem;
+      display: block;
+      border: 3px solid var(--primary-dark);
+      transition: all 0.3s ease;
+    }
+
+    .team-card:hover .team-image {
+      transform: scale(1.05);
+      border-width: 4px;
+    }
+
+    .team-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .team-role {
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* CTA Full Width Section */
+    .cta-section {
+      background: var(--primary-dark);
+      padding: 100px 0;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 140%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .btn-custom {
+      background: var(--primary-dark);
+      color: var(--primary-white);
+      padding: 14px 38px;
+      border-radius: 100px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-custom:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      color: var(--primary-dark);
+      color: var(--primary-white);
+      border: 1px solid white;
+    }
+
+    .btn-outline-custom {
+      background: transparent;
+      border: 2px solid var(--primary-white);
+      color: var(--primary-white);
+      padding: 12px 36px;
+      border-radius: 100px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline-custom:hover {
+      background: var(--primary-white);
+      color: var(--primary-dark);
+      transform: translateY(-3px);
+    }
+
+    .section-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* ========== ENHANCED RESPONSIVENESS (Preserving all existing + adding more) ========== */
+
+    /* Large devices (992px to 1199px) */
+    @media (max-width: 1199.98px) {
+      .hero-title {
+        font-size: 3.8rem;
+      }
+
+      .section-title {
+        font-size: 2.8rem;
+      }
+    }
+
+    /* Medium devices (tablets, 768px to 991px) */
+    @media (max-width: 991.98px) {
+      .hero-title {
+        font-size: 3.2rem;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-section {
+        padding: 80px 0 60px;
+      }
+
+      .mission-section,
+      .values-section,
+      .timeline-section,
+      .team-section {
+        padding: 70px 0;
+      }
+
+      .cta-section {
+        padding: 70px 0;
+      }
+
+      .stats-section {
+        padding: 50px 0;
+      }
+
+      .timeline-item {
+        gap: 1.2rem;
+      }
+
+      .timeline-year {
+        min-width: 85px;
+        font-size: 1.3rem;
+      }
+
+      .team-image {
+        width: 110px;
+        height: 110px;
+      }
+
+      .value-image-sm {
+        width: 70px;
+        height: 70px;
+      }
+    }
+
+    /* Small devices (landscape phones, 576px to 767px) */
+    @media (max-width: 767.98px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-title span::after {
+        bottom: 5px;
+        height: 5px;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .timeline-item {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .timeline-year {
+        min-width: auto;
+      }
+
+      .stat-number {
+        font-size: 2.2rem;
+      }
+
+      .hero-section {
+        padding: 60px 0 40px;
+      }
+
+      .mission-section,
+      .values-section,
+      .timeline-section,
+      .team-section {
+        padding: 50px 0;
+      }
+
+      .cta-section {
+        padding: 50px 0;
+      }
+
+      .stats-section {
+        padding: 40px 0;
+      }
+
+      .btn-custom,
+      .btn-outline-custom {
+        padding: 10px 24px;
+        font-size: 0.9rem;
+      }
+
+      .hero-badge {
+        font-size: 0.7rem;
+      }
+
+      .team-image {
+        width: 100px;
+        height: 100px;
+      }
+
+      .value-image-sm {
+        width: 60px;
+        height: 60px;
+      }
+
+      .stat-card {
+        padding: 1rem;
+      }
+
+      .value-card {
+        padding: 1.5rem;
+      }
+
+      .team-card {
+        padding: 1.5rem;
+      }
+
+      .timeline-item {
+        padding: 1.2rem;
+      }
+
+      .image-overlay {
+        padding: 1rem;
+        font-size: 0.8rem;
+      }
+
+      .hero-section .row .col-lg-6:first-child {
+        text-align: center;
+      }
+
+      .hero-section .d-flex {
+        justify-content: center;
+      }
+    }
+
+    /* Extra small devices (phones, 480px to 575px) */
+    @media (max-width: 575.98px) {
+      .hero-title {
+        font-size: 2rem;
+        line-height: 1.2;
+      }
+
+      .section-title {
+        font-size: 1.75rem;
+      }
+
+      .stat-number {
+        font-size: 1.8rem;
+      }
+
+      .hero-section .d-flex {
+        flex-direction: column;
+        gap: 0.8rem !important;
+      }
+
+      .hero-section .d-flex a,
+      .cta-section .d-flex a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .btn-custom,
+      .btn-outline-custom {
+        display: block;
+        width: 100%;
+        text-align: center;
+      }
+
+      .cta-section .d-flex {
+        flex-direction: column;
+        gap: 1rem !important;
+      }
+
+      .cta-section .d-flex a {
+        width: 100%;
+      }
+
+      .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .stat-card {
+        padding: 0.8rem;
+      }
+
+      .value-card {
+        padding: 1.2rem;
+      }
+
+      .team-card {
+        padding: 1.2rem;
+      }
+
+      .timeline-item {
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .team-name {
+        font-size: 1rem;
+      }
+
+      .team-role {
+        font-size: 0.75rem;
+      }
+
+      .hero-badge {
+        font-size: 0.65rem;
+        padding: 4px 14px;
+      }
+
+      .badge-dark {
+        font-size: 0.7rem;
+        padding: 4px 14px;
+      }
+
+      .mission-section .d-flex,
+      .values-section .d-flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .mission-section .d-flex .me-2 {
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-image-container .image-overlay small {
+        font-size: 0.7rem;
+      }
+
+      .cta-section h2 {
+        font-size: 1.8rem !important;
+      }
+
+      .cta-section p {
+        font-size: 0.9rem;
+      }
+
+      .stats-section .row {
+        row-gap: 1.2rem;
+      }
+
+      .values-section .row,
+      .team-section .row {
+        row-gap: 1.2rem;
+      }
+    }
+
+    /* Ultra small devices (below 380px) */
+    @media (max-width: 380px) {
+      .hero-title {
+        font-size: 1.7rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+      }
+
+      .team-image {
+        width: 80px;
+        height: 80px;
+      }
+
+      .value-image-sm {
+        width: 50px;
+        height: 50px;
+      }
+
+      .value-icon {
+        font-size: 2rem;
+      }
+
+      .timeline-year {
+        font-size: 1.1rem;
+      }
+
+      .timeline-item h5 {
+        font-size: 1rem;
+      }
+
+      .timeline-item p {
+        font-size: 0.8rem;
+      }
+
+      .hero-section .lead {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Landscape orientation fix for mobile devices */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .hero-section {
+        padding: 40px 0 30px;
+        margin-top: 2%;
+      }
+
+    
+
+      .stats-section {
+        padding: 25px 0;
+      }
+
+      .mission-section,
+      .values-section {
+        padding: 35px 0;
+      }
+
+      .team-section {
+        padding: 35px 0;
+      }
+
+      .cta-section {
+        padding: 35px 0;
+      }
+
+      .team-image {
+        width: 80px;
+        height: 80px;
+      }
+    }
+
+    /* Touch device optimizations */
+    @media (hover: none) and (pointer: coarse) {
+      .hover-lift:hover {
+        transform: none;
+      }
+
+      .team-card:hover {
+        transform: none;
+      }
+
+      .value-card:hover {
+        transform: none;
+      }
+
+      .timeline-item:hover {
+        transform: none;
+      }
+
+      .hero-image-container:hover .hero-image {
+        transform: none;
+      }
+
+      .mission-image-wrapper:hover .mission-image {
+        transform: none;
+      }
+
+      .team-card:hover .team-image {
+        transform: none;
+        border-width: 3px;
+      }
+    }
+
+
+
+    @media (max-width: 575.98px) {
+      .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+    }
+
+    /* Fix for row gaps on mobile */
+    @media (max-width: 767.98px) {
+      .row.g-4 {
+        --bs-gutter-y: 1.5rem;
+      }
+
+      .row.g-5 {
+        --bs-gutter-y: 2rem;
+      }
+    }
+
+    /* Ensure buttons are properly aligned on mobile */
+    @media (max-width: 575.98px) {
+
+      .hero-section .d-flex.gap-3,
+      .cta-section .d-flex.gap-3 {
+        width: 100%;
+      }
+
+      .hero-section .d-flex.gap-3 a,
+      .cta-section .d-flex.gap-3 a {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+      }
+
+      .btn-custom,
+      .btn-outline-custom {
+        width: 100%;
+        text-align: center;
+        padding: 12px 20px;
+      }
+    }
+
+    /* Fix text alignment for mission section on mobile */
+    @media (max-width: 991.98px) {
+      .mission-section .order-lg-1 {
+        text-align: center;
+      }
+
+      .mission-section .d-flex {
+        justify-content: center;
+      }
+
+      .values-section .text-center .col-lg-7,
+      .team-section .text-center .col-lg-7,
+      .timeline-section .text-center .col-lg-7 {
+        padding: 0 1rem;
+      }
+    }
+
+    /* Ensure images don't overflow */
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Fix timeline on very small screens */
+    @media (max-width: 480px) {
+      .timeline-item {
+        margin-bottom: 1rem;
+      }
+
+      .timeline-year {
+        font-size: 1rem;
+        font-weight: 700;
+      }
+    }
+
+    /* Ensure stats section grid works well */
+    @media (max-width: 576px) {
+      .stats-section .col-sm-6 {
+        flex: 0 0 50%;
+        max-width: 50%;
+      }
+    }
+
+    /* CTA section text responsiveness */
+    @media (max-width: 768px) {
+      .cta-section h2 {
+        font-size: 2rem !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cta-section h2 {
+        font-size: 1.6rem !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- PRESERVED HEADER CONTAINER (NOT REMOVED) -->
+  <div id="header"></div>
+
+  <!-- MAIN ABOUT US CONTENT -->
+  <main>
+    <!-- Hero Section with Image - Modern Google Image -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-duration="800">
+            <div class="hero-badge"><i class="bi bi-star-fill me-1"></i> EST. 2020</div>
+            <h1 class="hero-title">We Build Digital<br>Experiences That Matter</h1>
+            <p class="lead text-muted mt-4 mb-4" style="font-size: 1.1rem;">A creative studio focused on crafting
+              meaningful digital solutions that connect brands with people worldwide.</p>
+            <div class="d-flex gap-3 flex-wrap">
+              <a href="blog.html" class="btn-custom">Discover More <i class="bi bi-arrow-right ms-2"></i></a>
+              <!-- <a href="#" class="btn-outline-custom">Our Work <i class="bi bi-grid ms-2"></i></a> -->
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+            <div class="hero-image-container float-animation">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=500&fit=crop"
+                alt="Creative team collaborating" class="hero-image" loading="lazy">
+              <div class="image-overlay">
+                <small><i class="bi bi-camera"></i> Creative Collaborative Workspace</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="100">
+            <div class="stat-card hover-lift">
+              <div class="stat-number">500+</div>
+              <div class="text-muted">Happy Clients</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="200">
+            <div class="stat-card hover-lift">
+              <div class="stat-number">1.2k+</div>
+              <div class="text-muted">Projects Done</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="300">
+            <div class="stat-card hover-lift">
+              <div class="stat-number">25+</div>
+              <div class="text-muted">Countries</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="400">
+            <div class="stat-card hover-lift">
+              <div class="stat-number">98%</div>
+              <div class="text-muted">Retention</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section with Modern Google Image -->
+    <section class="mission-section" id="mission">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 order-lg-2" data-aos="fade-left" data-aos-duration="800">
+            <div class="mission-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=450&fit=crop"
+                alt="Team brainstorming session" class="mission-image" loading="lazy">
+            </div>
+          </div>
+          <div class="col-lg-6 order-lg-1" data-aos="fade-right" data-aos-duration="800">
+            <span class="badge-dark">WHO WE ARE</span>
+            <h2 class="section-title">Our Mission & Vision</h2>
+            <p class="mb-3" style="line-height: 1.7;">We believe in the power of design and technology to transform
+              businesses. Our mission is to create digital products that are not only beautiful but also functional and
+              impactful.</p>
+            <p class="mb-3" style="line-height: 1.7;">Founded with a passion for innovation, we've grown into a team of
+              dedicated creators who put people at the center of everything we build.</p>
+            <div class="mt-4">
+              <div class="d-flex align-items-center mb-2 flex-wrap"><i class="bi bi-check-circle-fill me-2"
+                  style="color: var(--primary-dark);"></i> <strong>Innovation First</strong> — Always pushing boundaries
+              </div>
+              <div class="d-flex align-items-center mb-2 flex-wrap"><i class="bi bi-check-circle-fill me-2"
+                  style="color: var(--primary-dark);"></i> <strong>Client Centric</strong> — Your success is our success
+              </div>
+              <div class="d-flex align-items-center flex-wrap"><i class="bi bi-check-circle-fill me-2"
+                  style="color: var(--primary-dark);"></i> <strong>Quality Driven</strong> — Excellence in every detail
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section with Modern Google Images -->
+    <section class="values-section">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="badge-dark">OUR CORE VALUES</span>
+          <h2 class="section-title">What Drives Us</h2>
+          <p class="text-muted col-lg-7 mx-auto">These principles guide every decision we make and every project we take
+            on.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+            <div class="value-card hover-lift">
+              <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=100&h=100&fit=crop"
+                alt="Innovation" class="value-image-sm" loading="lazy">
+              <div class="value-icon"><i class="bi bi-lightbulb"></i></div>
+              <h5>Innovation</h5>
+              <p class="text-muted">Constantly exploring new ideas and technologies to deliver cutting-edge solutions.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+            <div class="value-card hover-lift">
+              <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=100&h=100&fit=crop"
+                alt="Integrity" class="value-image-sm" loading="lazy">
+              <div class="value-icon"><i class="bi bi-shield-check"></i></div>
+              <h5>Integrity</h5>
+              <p class="text-muted">Honest communication, transparent processes, and ethical practices always.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+            <div class="value-card hover-lift">
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=100&h=100&fit=crop"
+                alt="Excellence" class="value-image-sm" loading="lazy">
+              <div class="value-icon"><i class="bi bi-trophy"></i></div>
+              <h5>Excellence</h5>
+              <p class="text-muted">Never settling for good enough — always striving for exceptional results.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="badge-dark">OUR JOURNEY</span>
+          <h2 class="section-title">Company Milestones</h2>
+          <p class="text-muted col-lg-7 mx-auto">The key moments that shaped who we are today.</p>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+              <div class="timeline-year">2020</div>
+              <div>
+                <h5 class="fw-bold">🚀 The Beginning</h5>
+                <p class="text-muted mb-0">Started as a small team of 5 passionate creators with a shared vision.</p>
+              </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="200">
+              <div class="timeline-year">2021</div>
+              <div>
+                <h5 class="fw-bold">🏆 First Major Win</h5>
+                <p class="text-muted mb-0">Secured our first enterprise client and expanded to 20+ team members.</p>
+              </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="300">
+              <div class="timeline-year">2022</div>
+              <div>
+                <h5 class="fw-bold">🌍 Global Reach</h5>
+                <p class="text-muted mb-0">Served clients across 3 continents with 200+ successful projects.</p>
+              </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="400">
+              <div class="timeline-year">2023</div>
+              <div>
+                <h5 class="fw-bold">💡 Innovation Hub</h5>
+                <p class="text-muted mb-0">Launched our dedicated R&D lab for cutting-edge solutions.</p>
+              </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="500">
+              <div class="timeline-year">2024</div>
+              <div>
+                <h5 class="fw-bold">⭐ 500+ Clients</h5>
+                <p class="text-muted mb-0">Celebrated serving over 500 happy clients worldwide.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section with Modern Google Images -->
+    <section class="team-section">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="badge-dark">CREATIVE MINDS</span>
+          <h2 class="section-title">Meet Our Leaders</h2>
+          <p class="text-muted col-lg-7 mx-auto">The passionate people behind our award-winning work.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="100">
+            <div class="team-card hover-lift">
+              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=130&h=130&fit=crop"
+                alt="Sarah Johnson" class="team-image" loading="lazy">
+              <div class="team-name">Sarah Johnson</div>
+              <div class="team-role">CEO & Founder</div>
+              <p class="small text-muted">15+ years leading digital innovation.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="200">
+            <div class="team-card hover-lift">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=130&h=130&fit=crop"
+                alt="Michael Chen" class="team-image" loading="lazy">
+              <div class="team-name">Michael Chen</div>
+              <div class="team-role">Chief Technology Officer</div>
+              <p class="small text-muted">AI & cloud architecture expert.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="300">
+            <div class="team-card hover-lift">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=130&h=130&fit=crop"
+                alt="Emily Rodriguez" class="team-image" loading="lazy">
+              <div class="team-name">Emily Rodriguez</div>
+              <div class="team-role">Creative Director</div>
+              <p class="small text-muted">Award-winning designer.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="400">
+            <div class="team-card hover-lift">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=130&h=130&fit=crop"
+                alt="David Kim" class="team-image" loading="lazy">
+              <div class="team-name">David Kim</div>
+              <div class="team-role">Client Success Lead</div>
+              <p class="small text-muted">Ensuring exceptional delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Full Width Section -->
+    <section class="cta-section">
+      <div class="container text-center position-relative" style="z-index: 2;">
+        <div data-aos="zoom-in-up" data-aos-duration="1000">
+          <i class="bi bi-chat-quote-fill"
+            style="font-size: 3rem; color: rgba(255,255,255,0.2); margin-bottom: 1rem; display: inline-block;"></i>
+          <h2 class="text-white mb-3" style="font-size: 2.8rem; font-weight: 700;">Ready to Create
+            Something<br>Extraordinary?</h2>
+          <p class="text-white-50 mb-4 col-lg-6 mx-auto">Join 500+ successful businesses that trusted us to bring their
+            vision to life.</p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="login.html" class="btn-custom btn-lg">Start a Project <i class="bi bi-arrow-right ms-2"></i></a>
+            <a href="contact.html" class="btn-outline-custom">Let's Talk <i class="bi bi-calendar ms-2"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRESERVED FOOTER CONTAINER (NOT REMOVED) -->
+  <div id="footer"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- AOS Animation Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- External header and footer scripts (PRESERVED EXACTLY) -->
+  <script src="header.js"></script>
+  <script src="footer.js"></script>
+
+  <!-- Initialize AOS and animations -->
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 100,
+      easing: 'ease-out-quad'
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

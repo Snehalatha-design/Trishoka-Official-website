@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Contact Us | My Page</title>
+  
+  <!-- Bootstrap CSS + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  
+  <!-- Your custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      min-height: 100vh;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e0e0e0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #132F2B;
+      border-radius: 10px;
+    }
+    
+    /* Contact Page Container */
+    .contact-page {
+      padding: 80px 0;
+      min-height: calc(100vh - 200px);
+    }
+    
+    /* Hero Section */
+    .contact-hero {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .contact-hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #132F2B;
+      margin-bottom: 15px;
+    }
+    
+    .contact-hero p {
+      font-size: 1.1rem;
+      color: #6c757d;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Contact Cards - All icons including WhatsApp */
+    .contact-card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      height: 100%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(19, 47, 43, 0.1);
+      border-color: #132F2B;
+    }
+    
+    .contact-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(19, 47, 43, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    
+    .contact-icon i {
+      font-size: 2rem;
+      color: #132F2B;
+    }
+    
+    /* WhatsApp Icon Special Styling */
+    .contact-icon.whatsapp-icon {
+      background: rgba(37, 211, 102, 0.15);
+    }
+    
+    .contact-icon.whatsapp-icon i {
+      color: #25D366;
+      font-size: 2rem;
+    }
+    
+    .contact-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    
+    .contact-card p {
+      color: #6c757d;
+      margin-bottom: 5px;
+    }
+    
+    .contact-card a {
+      color: #132F2B;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Map and Form Section */
+    .map-form-section {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      margin-bottom: 60px;
+    }
+    
+    .map-container {
+      height: 100%;
+      min-height: 350px;
+      background: #e9ecef;
+      position: relative;
+    }
+    
+    .map-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #132F2B 0%, #1a4a43 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+    
+    .map-placeholder i {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      opacity: 0.8;
+    }
+    
+    /* Form Styles */
+    .form-container {
+      padding: 40px;
+    }
+    
+    .form-container h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #132F2B;
+      margin-bottom: 10px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+      color: #2d3748;
+    }
+    
+    .form-group label .required {
+      color: #dc2626;
+      margin-left: 4px;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #132F2B;
+      box-shadow: 0 0 0 3px rgba(19, 47, 43, 0.1);
+    }
+    
+    .form-group input.error,
+    .form-group textarea.error,
+    .form-group select.error {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+    }
+    
+    .error-message {
+      color: #dc2626;
+      font-size: 0.75rem;
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    .btn-submit {
+      background: #132F2B;
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      width: 100%;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .btn-submit:hover {
+      background: #0e2320;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(19, 47, 43, 0.3);
+    }
+    
+    /* Projects Section */
+    .projects-section {
+      margin-top: 60px;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .section-title h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #132F2B;
+      margin-bottom: 10px;
+    }
+    
+    .section-title p {
+      color: #6c757d;
+      font-size: 1rem;
+    }
+    
+    .project-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      height: 100%;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(19, 47, 43, 0.15);
+    }
+    
+    .project-image {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    
+    .project-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(19, 47, 43, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+    
+    .project-overlay i {
+      font-size: 2.5rem;
+      color: white;
+    }
+    
+    .project-info {
+      padding: 20px;
+    }
+    
+    .project-info h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .project-info p {
+      color: #6c757d;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    
+    .project-tag {
+      display: inline-block;
+      background: rgba(19, 47, 43, 0.1);
+      color: #132F2B;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    
+    /* Toast Message */
+    .toast-message {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #132F2B;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 2100;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      font-weight: 500;
+    }
+    
+    .toast-message.show {
+      transform: translateX(0);
+    }
+    
+    .toast-message i {
+      font-size: 1.3rem;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+      .contact-page {
+        padding: 50px 0;
+      }
+      .contact-hero h1 {
+        font-size: 2.5rem;
+      }
+      .section-title h2 {
+        font-size: 2rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .contact-hero h1 {
+        font-size: 2rem;
+      }
+      .form-container {
+        padding: 25px;
+      }
+      .map-container {
+        min-height: 250px;
+      }
+      .project-image {
+        height: 180px;
+      }
+      .contact-card {
+        padding: 20px;
+      }
+      .contact-icon {
+        width: 55px;
+        height: 55px;
+      }
+      .contact-icon i {
+        font-size: 1.5rem;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .contact-page {
+        padding: 30px 0;
+      }
+      .contact-hero h1 {
+        font-size: 1.8rem;
+      }
+      .contact-hero p {
+        font-size: 0.9rem;
+      }
+      .form-container h3 {
+        font-size: 1.5rem;
+      }
+      .btn-submit {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+      }
+      .toast-message {
+        bottom: 20px;
+        right: 20px;
+        left: 20px;
+        width: auto;
+        padding: 12px 20px;
+        font-size: 0.85rem;
+      }
+    }
+    
+    /* Space restriction indicator */
+    .space-warning {
+      font-size: 0.7rem;
+      color: #6c757d;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="header"></div>
+  
+  <!-- Main Contact Page Content -->
+  <div class="contact-page">
+    <div class="container">
+      <!-- Hero Section -->
+      <div class="contact-hero" data-aos="fade-up">
+        <h1>Get In Touch</h1>
+        <p>We'd love to hear from you! Reach out to us for any inquiries, collaborations, or just to say hello.</p>
+      </div>
+      
+      <!-- Contact Cards Row - All icons including WhatsApp -->
+    <div class="row g-4 mb-5">
+  <!-- Location Icon -->
+  <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+    <div class="contact-card">
+      <div class="contact-icon">
+        <i class="bi bi-geo-alt-fill"></i>
+      </div>
+      <h3>Visit Us</h3>
+      <p>123 Digital Avenue</p>
+      <p>Tech City, TC 12345</p>
+      <p>United States</p>
+    </div>
+  </div>
+  
+  <!-- Email Icon -->
+  <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+    <div class="contact-card">
+      <div class="contact-icon">
+        <i class="bi bi-envelope-fill"></i>
+      </div>
+      <h3>Email Us</h3>
+      <p><a href="mailto:hello@mypage.com">hello@mypage.com</a></p>
+      <p><a href="mailto:support@mypage.com">support@mypage.com</a></p>
+      <p>Response within 24 hours</p>
+    </div>
+  </div>
+  
+  <!-- Phone Icon -->
+  <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+    <div class="contact-card">
+      <div class="contact-icon">
+        <i class="bi bi-telephone-fill"></i>
+      </div>
+      <h3>Call Us</h3>
+      <p><a href="tel:+1234567890">+1 (234) 567-890</a></p>
+      <p><a href="tel:+1987654321">+1 (987) 654-321</a></p>
+      <p>Mon-Fri: 9AM - 6PM</p>
+    </div>
+  </div>
+</div>
+      
+      <!-- Map and Quick Form Section -->
+      <div class="map-form-section" data-aos="fade-up">
+        <div class="row g-0">
+          <div class="col-md-6">
+            <div class="map-container">
+              <div class="map-placeholder">
+                <i class="bi bi-map-fill"></i>
+                <h4>Our Location</h4>
+                <p>123 Digital Avenue, Tech City</p>
+                <small><i class="bi bi-geo-alt"></i> Interactive map available</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-container">
+              <h3>Quick Inquiry</h3>
+              <p>Fill out the form and we'll get back to you shortly.</p>
+              <p class="space-warning"><i class="bi bi-info-circle"></i> Note: Spaces are not allowed in any field</p>
+              <form id="quickContactForm" novalidate>
+                <div class="form-group">
+                  <input type="text" id="quickName" placeholder="Full Name * (Letters only, no spaces)">
+                  <div class="error-message" id="quickNameError"></div>
+                </div>
+                <div class="form-group">
+                  <input type="email" id="quickEmail" placeholder="Email Address * (no spaces)">
+                  <div class="error-message" id="quickEmailError"></div>
+                </div>
+                <div class="form-group">
+                  <input type="tel" id="quickPhone" placeholder="Phone Number * (10 digits, starts with 6-9)">
+                  <div class="error-message" id="quickPhoneError"></div>
+                </div>
+                <div class="form-group">
+                  <select id="quickService">
+                    <option value="">Select Service *</option>
+                    <option value="web">Web Development</option>
+                    <option value="seo">SEO Optimization</option>
+                    <option value="marketing">Digital Marketing</option>
+                    <option value="design">UI/UX Design</option>
+                    <option value="app">App Development</option>
+                  </select>
+                  <div class="error-message" id="quickServiceError"></div>
+                </div>
+                <div class="form-group">
+                  <textarea id="quickMessage" rows="3" placeholder="Your Message * (no spaces, min 10 characters)"></textarea>
+                  <div class="error-message" id="quickMessageError"></div>
+                </div>
+                <button type="submit" class="btn-submit">Send Message <i class="bi bi-send ms-2"></i></button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Our Projects Section -->
+      <div class="projects-section">
+        <div class="section-title" data-aos="fade-up">
+          <h2>Our Featured Projects</h2>
+          <p>Check out some of our amazing work that we've delivered for our clients</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+            <div class="project-card">
+              <div class="project-image" style="background-image: url('https://picsum.photos/id/20/400/300');">
+                <div class="project-overlay">
+                  <i class="bi bi-eye"></i>
+                </div>
+              </div>
+              <div class="project-info">
+                <h4>E-Commerce Platform</h4>
+                <p>Modern online store with payment integration and inventory management system.</p>
+                <span class="project-tag">Web Development</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+            <div class="project-card">
+              <div class="project-image" style="background-image: url('https://picsum.photos/id/26/400/300');">
+                <div class="project-overlay">
+                  <i class="bi bi-eye"></i>
+                </div>
+              </div>
+              <div class="project-info">
+                <h4>Mobile Banking App</h4>
+                <p>Secure and user-friendly banking application with biometric authentication.</p>
+                <span class="project-tag">App Development</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+            <div class="project-card">
+              <div class="project-image" style="background-image: url('https://picsum.photos/id/29/400/300');">
+                <div class="project-overlay">
+                  <i class="bi bi-eye"></i>
+                </div>
+              </div>
+              <div class="project-info">
+                <h4>SEO Campaign</h4>
+                <p>Increased organic traffic by 300% for a leading e-commerce brand.</p>
+                <span class="project-tag">SEO & Marketing</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400">
+            <div class="project-card">
+              <div class="project-image" style="background-image: url('https://picsum.photos/id/43/400/300');">
+                <div class="project-overlay">
+                  <i class="bi bi-eye"></i>
+                </div>
+              </div>
+              <div class="project-info">
+                <h4>Corporate Website</h4>
+                <p>Complete brand redesign with modern UI/UX for a Fortune 500 company.</p>
+                <span class="project-tag">Web Design</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+            <div class="project-card">
+              <div class="project-image" style="background-image: url('https://picsum.photos/id/47/400/300');">
+                <div class="project-overlay">
+                  <i class="bi bi-eye"></i>
+                </div>
+              </div>
+              <div class="project-info">
+                <h4>Social Media Management</h4>
+                <p>Grew social following from 10k to 100k in just 6 months.</p>
+                <span class="project-tag">Social Media</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="600">
+            <div class="project-card">
+              <div class="project-image" style="background-image: url('https://picsum.photos/id/60/400/300');">
+                <div class="project-overlay">
+                  <i class="bi bi-eye"></i>
+                </div>
+              </div>
+              <div class="project-info">
+                <h4>Analytics Dashboard</h4>
+                <p>Real-time data visualization dashboard for business intelligence.</p>
+                <span class="project-tag">Analytics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Toast Message -->
+  <div id="successToast" class="toast-message">
+    <i class="bi bi-check-circle-fill"></i>
+    <span id="toastMessage">Message sent successfully!</span>
+  </div>
+  
+  <div id="footer"></div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="header.js"></script>
+  <script src="footer.js"></script>
+  
+  <script>
+    // AOS Library
+    if (typeof AOS !== 'undefined') {
+      AOS.init({ duration: 800, once: true });
+    } else {
+      const aosScript = document.createElement('script');
+      aosScript.src = 'https://unpkg.com/aos@2.3.1/dist/aos.js';
+      aosScript.onload = () => { AOS.init({ duration: 800, once: true }); };
+      document.head.appendChild(aosScript);
+      const aosCSS = document.createElement('link');
+      aosCSS.rel = 'stylesheet';
+      aosCSS.href = 'https://unpkg.com/aos@2.3.1/dist/aos.css';
+      document.head.appendChild(aosCSS);
+    }
+    
+    // Toast function
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById('successToast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = message;
+      toast.style.background = isSuccess ? '#132F2B' : '#dc2626';
+      toast.querySelector('i').className = isSuccess ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-triangle-fill';
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Email Pattern: Only allowed domains: com, in, org, net
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z-]+\.(com|in|org|net)$/i;
+    
+    // Name validation: Only letters (A-Z, a-z), no spaces, no numbers
+    function validateName(name) {
+      const namePattern = /^[A-Za-z]+$/;
+      return namePattern.test(name);
+    }
+    
+    // Phone validation: Exactly 10 digits, starts with 6,7,8,9
+    function validatePhone(phone) {
+      const phonePattern = /^[6-9][0-9]{9}$/;
+      return phonePattern.test(phone);
+    }
+    
+    // Check if string has any spaces
+    function hasSpaces(str) {
+      return /\s/.test(str);
+    }
+    
+    // Remove spaces from input (prevent space entry)
+    function preventSpaces(e) {
+      if (e.key === ' ' || e.keyCode === 32) {
+        e.preventDefault();
+        return false;
+      }
+      return true;
+    }
+    
+    // Get all form inputs
+    const quickName = document.getElementById('quickName');
+    const quickEmail = document.getElementById('quickEmail');
+    const quickPhone = document.getElementById('quickPhone');
+    const quickMessage = document.getElementById('quickMessage');
+    const quickService = document.getElementById('quickService');
+    
+    // Prevent spaces in all text inputs
+    const textInputs = [quickName, quickEmail, quickPhone, quickMessage];
+    textInputs.forEach(input => {
+      if (input) {
+        input.addEventListener('keydown', preventSpaces);
+        // Also prevent pasting content with spaces
+        input.addEventListener('paste', function(e) {
+          e.preventDefault();
+          const pastedText = (e.clipboardData || window.clipboardData).getData('text');
+          const textWithoutSpaces = pastedText.replace(/\s/g, '');
+          this.value = textWithoutSpaces;
+          // Trigger validation
+          this.dispatchEvent(new Event('input'));
+        });
+      }
+    });
+    
+    // Real-time validation for name (only letters, no spaces, no numbers)
+    quickName.addEventListener('input', function() {
+      let value = this.value;
+      // Remove any numbers and spaces
+      let cleaned = value.replace(/[0-9]/g, '').replace(/\s/g, '');
+      if (cleaned !== value) {
+        this.value = cleaned;
+      }
+      const error = document.getElementById('quickNameError');
+      if (this.value.trim() === '') {
+        error.innerHTML = '';
+        this.classList.remove('error');
+      } else if (!validateName(this.value)) {
+        error.innerHTML = '<i class="bi bi-exclamation-circle"></i> Only letters A-Z allowed, no spaces or numbers';
+        this.classList.add('error');
+      } else {
+        error.innerHTML = '';
+        this.classList.remove('error');
+      }
+    });
+    
+    // Real-time validation for email (no spaces)
+    quickEmail.addEventListener('input', function() {
+      let value = this.value;
+      // Remove spaces
+      if (hasSpaces(value)) {
+        this.value = value.replace(/\s/g, '');
+      }
+      const error = document.getElementById('quickEmailError');
+      if (this.value.trim() === '') {
+        error.innerHTML = '';
+        this.classList.remove('error');
+      } else if (!emailPattern.test(this.value.trim())) {
+        error.innerHTML = '<i class="bi bi-exclamation-circle"></i> Valid email required (e.g., name@domain.com/in/org/net)';
+        this.classList.add('error');
+      } else {
+        error.innerHTML = '';
+        this.classList.remove('error');
+      }
+    });
+    
+    // Real-time validation for phone (only numbers, start with 6-9, exactly 10 digits)
+    quickPhone.addEventListener('input', function() {
+      let value = this.value;
+      // Remove any non-digit characters and spaces
+      let cleaned = value.replace(/[^0-9]/g, '');
+      if (cleaned !== value) {
+        this.value = cleaned;
+      }
+      // Limit to 10 digits
+      if (this.value.length > 10) {
+        this.value = this.value.slice(0, 10);
+      }
+      const error = document.getElementById('quickPhoneError');
+      if (this.value.trim() === '') {
+        error.innerHTML = '';
+        this.classList.remove('error');
+      } else if (!validatePhone(this.value)) {
+        error.innerHTML = '<i class="bi bi-exclamation-circle"></i> Must be 10 digits starting with 6,7,8,9 (no spaces)';
+        this.classList.add('error');
+      } else {
+        error.innerHTML = '';
+        this.classList.remove('error');
+      }
+    });
+    
+    // Real-time validation for message (no spaces, min length)
+    quickMessage.addEventListener('input', function() {
+      let value = this.value;
+      // Remove spaces
+      if (hasSpaces(value)) {
+        this.value = value.replace(/\s/g, '');
+      }
+      const error = document.getElementById('quickMessageError');
+      if (this.value.trim() === '') {
+        error.innerHTML = '';
+        this.classList.remove('error');
+      } else if (this.value.length < 10) {
+        error.innerHTML = '<i class="bi bi-exclamation-circle"></i> Message must be at least 10 characters (no spaces)';
+        this.classList.add('error');
+      } else {
+        error.innerHTML = '';
+        this.classList.remove('error');
+      }
+    });
+    
+    // Service validation on change
+    quickService.addEventListener('change', function() {
+      const error = document.getElementById('quickServiceError');
+      if (this.value) {
+        error.innerHTML = '';
+        this.classList.remove('error');
+      }
+    });
+    
+    // Form submission with full validation
+    const quickForm = document.getElementById('quickContactForm');
+    
+    quickForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      let isValid = true;
+      
+      const name = quickName.value.trim();
+      const email = quickEmail.value.trim();
+      const phone = quickPhone.value.trim();
+      const service = quickService.value;
+      const message = quickMessage.value.trim();
+      
+      // Name validation
+      const nameError = document.getElementById('quickNameError');
+      if (!name) {
+        nameError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Name is required';
+        quickName.classList.add('error');
+        isValid = false;
+      } else if (hasSpaces(name)) {
+        nameError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Spaces are not allowed';
+        quickName.classList.add('error');
+        isValid = false;
+      } else if (!validateName(name)) {
+        nameError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Only letters A-Z allowed, no numbers';
+        quickName.classList.add('error');
+        isValid = false;
+      } else {
+        nameError.innerHTML = '';
+        quickName.classList.remove('error');
+      }
+      
+      // Email validation
+      const emailError = document.getElementById('quickEmailError');
+      if (!email) {
+        emailError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Email is required';
+        quickEmail.classList.add('error');
+        isValid = false;
+      } else if (hasSpaces(email)) {
+        emailError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Spaces are not allowed';
+        quickEmail.classList.add('error');
+        isValid = false;
+      } else if (!emailPattern.test(email)) {
+        emailError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Valid email required (e.g., name@domain.com/in/org/net)';
+        quickEmail.classList.add('error');
+        isValid = false;
+      } else {
+        emailError.innerHTML = '';
+        quickEmail.classList.remove('error');
+      }
+      
+      // Phone validation
+      const phoneError = document.getElementById('quickPhoneError');
+      if (!phone) {
+        phoneError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Phone number is required';
+        quickPhone.classList.add('error');
+        isValid = false;
+      } else if (hasSpaces(phone)) {
+        phoneError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Spaces are not allowed';
+        quickPhone.classList.add('error');
+        isValid = false;
+      } else if (!validatePhone(phone)) {
+        phoneError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Must be 10 digits starting with 6,7,8,9';
+        quickPhone.classList.add('error');
+        isValid = false;
+      } else {
+        phoneError.innerHTML = '';
+        quickPhone.classList.remove('error');
+      }
+      
+      // Service validation
+      const serviceError = document.getElementById('quickServiceError');
+      if (!service) {
+        serviceError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Please select a service';
+        quickService.classList.add('error');
+        isValid = false;
+      } else {
+        serviceError.innerHTML = '';
+        quickService.classList.remove('error');
+      }
+      
+      // Message validation
+      const messageError = document.getElementById('quickMessageError');
+      if (!message) {
+        messageError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Message is required';
+        quickMessage.classList.add('error');
+        isValid = false;
+      } else if (hasSpaces(message)) {
+        messageError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Spaces are not allowed';
+        quickMessage.classList.add('error');
+        isValid = false;
+      } else if (message.length < 10) {
+        messageError.innerHTML = '<i class="bi bi-exclamation-circle"></i> Message must be at least 10 characters';
+        quickMessage.classList.add('error');
+        isValid = false;
+      } else {
+        messageError.innerHTML = '';
+        quickMessage.classList.remove('error');
+      }
+      
+      if (isValid) {
+        showToast('✓ Message sent successfully! We\'ll contact you soon.', true);
+        quickForm.reset();
+        // Remove all error classes
+        document.querySelectorAll('#quickContactForm input, #quickContactForm select, #quickContactForm textarea').forEach(el => {
+          el.classList.remove('error');
+        });
+        document.querySelectorAll('#quickContactForm .error-message').forEach(el => {
+          el.innerHTML = '';
+        });
+      } else {
+        showToast('Please fix the errors in the form', false);
+      }
+    });
+  </script>
+</body>
+</html>
